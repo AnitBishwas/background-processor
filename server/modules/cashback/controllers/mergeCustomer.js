@@ -45,7 +45,8 @@ const handleAccountMergeCashback = async (data) => {
       shop,
       keptCustomerId
     );
-    if (!keptCustomerInfo) throw new Error("Kept customer not found in Shopify");
+    if (!keptCustomerInfo)
+      throw new Error("Kept customer not found in Shopify");
     const keptCustomerFields = {
       customerId: keptCustomerId,
       firstName: keptCustomerInfo.firstName,
@@ -161,6 +162,3 @@ const pullCustomerInfoFromShopify = async (shop, customerId) => {
 };
 
 export { handleAccountMergeCashback };
-
-
-

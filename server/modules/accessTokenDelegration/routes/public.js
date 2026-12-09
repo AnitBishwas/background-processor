@@ -23,7 +23,7 @@ tokenDelegationPublicRoutes.post("/generate", async (req, res) => {
       "write_products",
       "write_orders",
       "read_reports",
-      "read_analytics_annotations"
+      "read_analytics_annotations",
     ];
     const checkIfScopesAreValid = scopes.every(
       (el) => validAccessScopes.indexOf(el) != -1
