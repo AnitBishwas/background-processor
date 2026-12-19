@@ -30,6 +30,9 @@ const generateDelegatedToken = async (scopes) => {
     });
     if (errors && errors.length > 0) {
       throw new Error("Failed to generate access token " + errors.join(","));
+    };
+     if(data.delegateAccessTokenCreate.userErrors.length > 0){
+      throw new Error("Failed to generate access token " + data.delegateAccessTokenCreate.userErrors.map(el => el.message).join(","));
     }
     return {
       token: data.delegateAccessTokenCreate?.delegateAccessToken?.accessToken,
