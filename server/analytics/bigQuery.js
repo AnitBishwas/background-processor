@@ -1,3 +1,4 @@
+import { createPurchaseEventInMoe } from "../modules/moe/controllers/index.js";
 import { insertBigqueryEvent } from "./helpers/index.js";
 import {
   getBundleDetailsViaBundleVariant,
@@ -149,6 +150,7 @@ const createCustomPurchaseEventInBiqQuery = async (shop, payload) => {
     }
     eventPayload["bundles"] = bundlesList;
     const insertion = await insertBigqueryEvent(eventPayload);
+    await createPurchaseEventInMoe(payload);
   } catch (err) {
     throw new Error(
       "Failed to create custom purchase event in bigquery reason -->" +

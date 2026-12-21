@@ -37,7 +37,25 @@ const createMoengageOrderDeliveredEvent = async (shop, payload) => {
     );
   }
 };
-
+const createPurchaseEventInMoe = async (payload) =>{
+  try{
+    const mappedOrderDetails = {
+      id: payload.orderId,
+      total: payload.totalPrice,
+      subtotal: payload.subTotalPrice,
+      customerName: payload.customerName,
+      customerEmail: payload.customerEmail,
+      ...payload
+    };
+    await createMoengageEvent({
+      eventName: "purchase_custom",
+      customerPhone: payload.customerPhone,
+      ...mappedOrderDetails
+    })
+  }catch(err){
+    console.log("Failed to create purchase event in moe reason -->" + err.message);
+  }
+}
 /**
  *
  * @param {string} shop - shopify store handle Ex - swiss-local-dev.myshopify.com
@@ -106,4 +124,4 @@ const getShopifyOrderDetails = async (shop, orderId) => {
   }
 };
 
-export { createMoengageOrderDeliveredEvent };
+export { createMoengageOrderDeliveredEvent ,createPurchaseEventInMoe};
