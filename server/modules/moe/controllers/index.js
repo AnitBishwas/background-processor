@@ -50,7 +50,10 @@ const createPurchaseEventInMoe = async (payload) =>{
     await createMoengageEvent({
       eventName: "purchase_custom",
       customerPhone: payload.customerPhone,
-      params:mappedOrderDetails
+      params:{
+        id: payload.orderId,
+        ...mappedOrderDetails
+      }
     })
   }catch(err){
     console.log("Failed to create purchase event in moe reason -->" + err.message);
