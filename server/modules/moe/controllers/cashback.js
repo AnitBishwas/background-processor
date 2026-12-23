@@ -145,7 +145,7 @@ const cashbackCreditedEventInMoe = async (pointId, shop,orderDetails) => {
       amount: point.amount,
       pointsExpiry: point.expiresOn,
       balance: wallet.balance,
-      orderId: orderDetails.name,
+      orderId: orderDetails.name.replace(".1",""),
     };
     await createMoengageEvent({
       eventName: "cashback_assigned_v2",
