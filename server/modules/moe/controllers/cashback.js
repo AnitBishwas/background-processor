@@ -112,7 +112,7 @@ const handleCashbackUpdateForMoe = async (pointId, shop) => {
   }
 };
 
-const cashbackCreditedEventInMoe = async (pointId, shop) => {
+const cashbackCreditedEventInMoe = async (pointId, shop,orderDetails) => {
   const cashbackModel = await cashbackModels();
   try {
     const point = await cashbackModel.Point.findById(pointId).lean();
@@ -124,7 +124,8 @@ const cashbackCreditedEventInMoe = async (pointId, shop) => {
     });
     if (!customer) {
       throw new Error("No customer or wallet found against customer id");
-    }
+    };
+    const wallet = await cashbackModel.Wallet.findById(point.walletId).lean();
     let customerPhone = customer.phone || null;
     if (!customerPhone) {
       const customerDetails = await retrievePhoneNumberAgainstCustomer(
@@ -143,6 +144,8 @@ const cashbackCreditedEventInMoe = async (pointId, shop) => {
       name: customer.firstName + " " + customer.lastName,
       amount: point.amount,
       pointsExpiry: point.expiresOn,
+      balance: wallet.balance,
+      orderId: orderDetails.name,
     };
     await createMoengageEvent({
       eventName: "cashback_assigned_v2",

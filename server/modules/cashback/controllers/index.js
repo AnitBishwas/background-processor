@@ -457,7 +457,7 @@ const markPendingCashbackToReady = async (payload) => {
       payload.order_id,
       payload.shop
     );
-    cashbackCreditedEventInMoe(pointUpdate._id, payload.shop);
+    cashbackCreditedEventInMoe(pointUpdate._id, payload.shop,payload);
     handleCashbackUpdateForMoe(pointUpdate._id, payload.shop);
     console.log("Cashback assigned to user ✅");
   } catch (err) {

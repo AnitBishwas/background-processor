@@ -150,7 +150,7 @@ const createCustomPurchaseEventInBiqQuery = async (shop, payload) => {
     }
     eventPayload["bundles"] = bundlesList;
     const insertion = await insertBigqueryEvent(eventPayload);
-    await createPurchaseEventInMoe(payload);
+    await createPurchaseEventInMoe(structuredData);
   } catch (err) {
     throw new Error(
       "Failed to create custom purchase event in bigquery reason -->" +
